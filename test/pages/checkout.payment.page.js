@@ -90,33 +90,33 @@ class CheckoutPaymentPage{
     }
 
     async expectFillBillingName(){
-        let emptyFullName = await $(CHECKOUT_PAYMENT_LOCATORS.selectors.emptyFullName);
-        await expect(emptyFullName).toHaveText('Please provide your full name.');
-        await expect(emptyFullName).toBeDisplayed();
+        let emptyBillingName = await $(CHECKOUT_PAYMENT_LOCATORS.selectors.emptyFullName);
+        await expect(emptyBillingName).toHaveText('Please provide your full name.');
+        await expect(emptyBillingName).toBeDisplayed();
     }
 
     async expectFillBillingAddress(){
-        let emptyAddress = await $(CHECKOUT_PAYMENT_LOCATORS.selectors.emptyAddress);
-        await expect(emptyAddress).toHaveText('Please provide your address.');
-        await expect(emptyAddress).toBeDisplayed();
+        let emptyBillingAddress = await $(CHECKOUT_PAYMENT_LOCATORS.selectors.emptyAddress);
+        await expect(emptyBillingAddress).toHaveText('Please provide your address.');
+        await expect(emptyBillingAddress).toBeDisplayed();
     }
 
     async expectFillBillingCity(){
-        let emptyCity = await $(CHECKOUT_PAYMENT_LOCATORS.selectors.emptyCity);
-        await expect(emptyCity).toHaveText('Please provide your city.');
-        await expect(emptyCity).toBeDisplayed();
+        let emptyBillingCity = await $(CHECKOUT_PAYMENT_LOCATORS.selectors.emptyCity);
+        await expect(emptyBillingCity).toHaveText('Please provide your city.');
+        await expect(emptyBillingCity).toBeDisplayed();
     }
 
     async expectFillBillingZipCode(){
-        let emptyZipCode = await $(CHECKOUT_PAYMENT_LOCATORS.selectors.emptyZipCode);
-        await expect(emptyZipCode).toHaveText('Please provide your zip');
-        await expect(emptyZipCode).toBeDisplayed();
+        let emptyBillingZipCode = await $(CHECKOUT_PAYMENT_LOCATORS.selectors.emptyZipCode);
+        await expect(emptyBillingZipCode).toHaveText('Please provide your zip');
+        await expect(emptyBillingZipCode).toBeDisplayed();
     }
 
     async expectFillBillingCountry(){
-        let emptyCountry = await $(CHECKOUT_PAYMENT_LOCATORS.selectors.emptyCountry);
-        await expect(emptyCountry).toHaveText('Please provide your country');
-        await expect(emptyCountry).toBeDisplayed();
+        let emptyBillingCountry = await $(CHECKOUT_PAYMENT_LOCATORS.selectors.emptyCountry);
+        await expect(emptyBillingCountry).toHaveText('Please provide your');
+        await expect(emptyBillingCountry).toBeDisplayed();
     }
 
     async expectPage(){

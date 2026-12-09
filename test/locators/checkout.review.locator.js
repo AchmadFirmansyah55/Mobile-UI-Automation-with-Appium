@@ -22,7 +22,9 @@ const CHECKOUT_REVIEW_LOCATORS = {
         totalText : 'id=com.saucelabs.mydemoapp.android:id/totalTextTV',
         itemNumber : 'id=com.saucelabs.mydemoapp.android:id/itemNumberTV',
         totalAmount : 'id=com.saucelabs.mydemoapp.android:id/totalAmountTV',
-        placeOrderButton : '~Completes the process of checkout'
+        placeOrderButton : '~Completes the process of checkout',
+        sauceLabsBackpack : '//androidx.recyclerview.widget.RecyclerView[@content-desc="Displays list of selected products"]/android.view.ViewGroup[1]/android.widget.ImageView[@content-desc="Displays selected product"]',
+        saucelabsBackpackOrange : '//android.widget.TextView[@resource-id="com.saucelabs.mydemoapp.android:id/titleTV" and @text="Sauce Labs Backpack (orange)"]'
     }
 }
 

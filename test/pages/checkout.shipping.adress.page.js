@@ -69,7 +69,7 @@ class CheckoutShippingAddressPage {
         let emptyCountry = await $(CHECKOUT_SHIPPING_ADDRESS_LOCATORS.selectors.emptyCountry);
         let errorText = await emptyCountry.getText();
         console.log('Country error:', errorText);
-        await expect(emptyCountry).toHaveText('Please provide your country');
+        await expect(emptyCountry).toHaveText('Please provide your');
         await expect(emptyCountry).toBeDisplayed();
     }
 

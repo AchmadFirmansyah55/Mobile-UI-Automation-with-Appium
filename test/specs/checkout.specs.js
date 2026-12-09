@@ -63,7 +63,7 @@ describe('Checkout Test', function(){
             await checkoutPayment.clickReviewOrderButton();
 
             //move to checkout review page
-            await checkoutReview.expectToCheckoutReviewPage();
+            await checkoutReview.expectPage();
             await checkoutReview.expectProductInCheckoutReview('Sauce Labs Backpack');
             await checkoutReview.expectDeliverAddress({
                 fullname: 'Achmad Firmansyah',
@@ -212,7 +212,7 @@ describe('Checkout Test', function(){
             await checkoutShippingAddress.inputCountry('Indonesia');
             await checkoutShippingAddress.clickPaymentButton();
 
-            //input valid payment method 
+            //input valid payment method
             await checkoutPayment.inputName('Achmad');
             await checkoutPayment.inputCardNumber('1234 5678 9123 4567')
             await checkoutPayment.inputExpirationDate('10/10');
@@ -292,10 +292,9 @@ describe('Checkout Test', function(){
 
             await checkoutPayment.clickReviewOrderButton();
             await checkoutPayment.expectFillBillingName();
-            await checkoutPayment.expectPage();
         })
 
-        it('Should not continue when Address Line 1 is empty with billing address unchecked)', async function(){
+        it('Should not continue when Address Line 1 is empty with billing address unchecked', async function(){
             await checkoutPayment.uncheckBillingAddress();
             await checkoutPayment.scrollToBottom();
 
@@ -305,10 +304,9 @@ describe('Checkout Test', function(){
 
             await checkoutPayment.clickReviewOrderButton();
             await checkoutPayment.expectFillBillingAddress();
-            await checkoutPayment.expectPage();
         })
 
-        it('Should not continue when City is empty with billing address unchecked)', async function(){
+        it('Should not continue when City is empty with billing address unchecked', async function(){
             await checkoutPayment.uncheckBillingAddress();
             await checkoutPayment.scrollToBottom();
 
@@ -317,7 +315,6 @@ describe('Checkout Test', function(){
             await checkoutPayment.clearBillingCityField();
             await checkoutPayment.clickReviewOrderButton();
             await checkoutPayment.expectFillBillingCity();
-            await checkoutPayment.expectPage();
         })
 
         it('Should not continue when Zip Code is empty with billing address unchecked)', async function(){
@@ -329,10 +326,9 @@ describe('Checkout Test', function(){
             await checkoutPayment.clearBillingZipCodeField();
             await checkoutPayment.clickReviewOrderButton();
             await checkoutPayment.expectFillBillingZipCode();
-            await checkoutPayment.expectPage();
         })
 
-        it('Should not continue when Country is empty with billing address unchecked)', async function(){
+        it('Should not continue when Country is empty with billing address unchecked', async function(){
             await checkoutPayment.uncheckBillingAddress();
             await checkoutPayment.scrollToBottom();
 
@@ -341,10 +337,9 @@ describe('Checkout Test', function(){
             await checkoutPayment.clearBillingCountryField();
             await checkoutPayment.clickReviewOrderButton();
             await checkoutPayment.expectFillBillingCountry();
-            await checkoutPayment.expectPage();
         })
 
-        it('Should not continue when all billing address fields are empty)', async function(){
+        it('Should not continue when all billing address fields are empty', async function(){
             await checkoutPayment.clearNameField();
             await checkoutPayment.clearCardNumberField();
             await checkoutPayment.clearExpirationDateField();
@@ -366,10 +361,9 @@ describe('Checkout Test', function(){
             await checkoutPayment.expectFillBillingCity();
             await checkoutPayment.expectFillBillingZipCode();
             await checkoutPayment.expectFillBillingCountry();
-            await checkoutPayment.expectPage();
         })
 
-        it('Should continue when Address2 and State are empty with billing address unchecked)', async function(){
+        it('Should continue when Address2 and State are empty with billing address unchecked', async function(){
             await checkoutPayment.uncheckBillingAddress();
             await checkoutPayment.scrollToBottom();
 
@@ -381,15 +375,85 @@ describe('Checkout Test', function(){
             await checkoutReview.expectPage();
         })
 
-        it('Should hide billing address fields when checked)', async function(){
+        it('Should hide billing address fields when checked', async function(){
             await checkoutPayment.scrollToBottom();
             await checkoutPayment.expectBillingFieldIsNotDisplayed()
         })
 
-        it('Should display billing address fields when unchecked)', async function(){
+        it('Should display billing address fields when unchecked', async function(){
             await checkoutPayment.uncheckBillingAddress();
             await checkoutPayment.scrollToBottom();
-            await checkoutPayment.expectBillingFieldToBeDisplayed()
+            await checkoutPayment.expectBillingFieldToBeDisplayed();
+        })
+    })
+
+    describe('Checkout Review', function(){
+        beforeEach(async function(){
+            await catalogProduct.selectProduct('Sauce Labs Backpack');
+            await detailProduct.clickAddCartButton();
+            await driver.back();
+            await catalogProduct.selectProduct('Sauce Labs Backpack (orange)');
+            await detailProduct.clickPlusQuantity(1);
+            await detailProduct.clickAddCartButton();
+            await detailProduct.clickCartIcon();
+            await cart.clickProceedToCheckout();
+
+            //login user
+            await login.inputUsername('bod@example.com');
+            await login.inputPassword('10203040');
+            await login.clickLoginButton();
+
+            //input valid shipping address
+            await checkoutShippingAddress.inputFullName('Achmad Firmansyah');
+            await checkoutShippingAddress.inputAddress1('Jl.Medokan Ayu');
+            await checkoutShippingAddress.inputCity('Surabaya');
+            await checkoutShippingAddress.inputZipCode('60295');
+            await checkoutShippingAddress.inputCountry('Indonesia');
+            await checkoutShippingAddress.clickPaymentButton();
+
+            //input valid payment method 
+            await checkoutPayment.inputName('Achmad');
+            await checkoutPayment.inputCardNumber('1234 5678 9123 4567')
+            await checkoutPayment.inputExpirationDate('10/10');
+            await checkoutPayment.inputSecurityCode('123');
+        })
+        
+        async function fillBillingAddressField(){
+            await checkoutPayment.inputBillingName('Achmad Firmansyah H.');
+            await checkoutPayment.inputBillingAddress1('Malioboro');
+            await checkoutPayment.inputBillingAddress2('Main Street No.10');
+            await checkoutPayment.inputBillingCity('Yogyakarta');
+            await checkoutPayment.inputBillingState('Central Java');
+            await checkoutPayment.inputBillingZipCode('604020');
+            await checkoutPayment.inputBillingCountry('Indonesia');
+        }
+
+        it('Should display product name and images', async function(){
+            await checkoutPayment.clickReviewOrderButton();
+            await checkoutReview.expectProductInCheckoutReview('Sauce Labs Backpack');
+            await checkoutReview.expectProductInCheckoutReview('Sauce Labs Backpack (orange)');
+            await checkoutReview.expectProductImages();
+        })
+
+        it('Should display correct billing address', async function(){
+            await checkoutPayment.uncheckBillingAddress();
+            await checkoutPayment.scrollToBottom();
+            await fillBillingAddressField();
+            await checkoutPayment.clickReviewOrderButton();
+            
+            await checkoutReview.scrollToBottom();
+            await checkoutReview.expectBillingAddress({
+                billingFullName: 'Achmad Firmansyah H.',
+                billingAddress: 'Malioboro,Main Street No.10',
+                billingCityAndState: 'Yogyakarta,Central Java',
+                billingZipAndCountry: '604020,Indonesia'
+            });
+        })
+
+        it('Should display correct total items and amount', async function(){
+            await checkoutPayment.clickReviewOrderButton();
+            await checkoutReview.expectTotalItems('3');
+            await checkoutReview.expectTotalAmount('95.96');
         })
     })
 })

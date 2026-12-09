@@ -1,0 +1,4 @@
+{
+  "using": "xpath",
+  "value": "//androidx.recyclerview.widget.RecyclerView[@content-desc=\"Displays all products of catalog\"]/android.view.ViewGroup[android.widget.TextView[@content-desc=\"Product Title\" and @text=\"Sauce Labs Backpack (orange)\"]]/android.widget.ImageView[@content-desc=\"Product Image\"]"
+}

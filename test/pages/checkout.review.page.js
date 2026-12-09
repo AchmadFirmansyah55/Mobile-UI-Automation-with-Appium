@@ -12,6 +12,10 @@ class CheckoutReviewPage {
         await placeOrderButton.click();
     }
 
+    async scrollToBottom(){
+        await $(`android=new UiScrollable(new UiSelector().scrollable(true)).scrollToEnd(10)`);
+    }
+
     async expectDeliverAddress({fullname, address, city, country}){
         await $(`android=new UiScrollable(new UiSelector().scrollable(true))` + `.scrollToEnd(10)`);
         let title = await $(CHECKOUT_REVIEW_LOCATORS.selectors.deliverAddressText);
@@ -109,6 +113,13 @@ class CheckoutReviewPage {
         let productAdded = await $(`//androidx.recyclerview.widget.RecyclerView[@content-desc="Displays list of selected products"]` +
             `/android.view.ViewGroup[.//android.widget.TextView[@resource-id="com.saucelabs.mydemoapp.android:id/titleTV" and @text="${productName}"]]`);
         await expect(productAdded).toBeDisplayed();
+    }
+
+    async expectProductImages(){
+        let backpack = await $(CHECKOUT_REVIEW_LOCATORS.selectors.sauceLabsBackpack);
+        let backpackOrange = await $(CHECKOUT_REVIEW_LOCATORS.selectors.saucelabsBackpackOrange);
+        await expect(backpack).toBeDisplayed();
+        await expect(backpackOrange).toBeDisplayed();
     }
 }
 
